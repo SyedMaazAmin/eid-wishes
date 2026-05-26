@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Special Eid Wish</title>
+ 
+  <style>
+ 
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+ 
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      overflow:hidden;
+      background:linear-gradient(135deg,#0f172a,#1e293b,#334155);
+    }
+ 
+    /* ── moving gradient background (both pages) ── */
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(255,215,0,0.10) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(255,77,109,0.10) 0%, transparent 60%);
+      animation:bgPulse 6s ease-in-out infinite alternate;
+      pointer-events:none;
+      z-index:0;
+    }
+ 
+    @keyframes bgPulse{
+      from{ opacity:0.4; }
+      to{ opacity:1; }
+    }
+ 
+    /* ── Stars (always visible, both pages) ── */
+    .stars{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:0;
+    }
+ 
+    .stars span{
+      position:absolute;
+      background:white;
+      border-radius:50%;
+      animation:twinkle var(--d,3s) ease-in-out infinite alternate;
+      opacity:0;
+    }
+ 
+    @keyframes twinkle{
+      from{ opacity:0; transform:scale(0.5); }
+      to{ opacity:0.9; transform:scale(1.4); }
+    }
+ 
+    /* ── Floating emojis (always visible, both pages) ── */
+    .hearts{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:1;
+    }
+ 
+    .hearts span{
+      position:absolute;
+      bottom:-100px;
+      font-size:25px;
+      animation:float linear infinite;
+    }
+ 
+    .hearts span:nth-child(1){ left:5%;  animation-duration:6s;   animation-delay:0s;   font-size:24px; }
+    .hearts span:nth-child(2){ left:18%; animation-duration:9s;   animation-delay:1s;   font-size:20px; }
+    .hearts span:nth-child(3){ left:30%; animation-duration:7s;   animation-delay:2s;   font-size:26px; }
+    .hearts span:nth-child(4){ left:43%; animation-duration:10s;  animation-delay:0.5s; font-size:22px; }
+    .hearts span:nth-child(5){ left:57%; animation-duration:8s;   animation-delay:3s;   font-size:28px; }
+    .hearts span:nth-child(6){ left:70%; animation-duration:11s;  animation-delay:1.5s; font-size:18px; }
+    .hearts span:nth-child(7){ left:82%; animation-duration:7.5s; animation-delay:4s;   font-size:22px; }
+    .hearts span:nth-child(8){ left:92%; animation-duration:9.5s; animation-delay:2.5s; font-size:20px; }
+    .hearts span:nth-child(9){ left:25%; animation-duration:6.5s; animation-delay:5s;   font-size:16px; }
+    .hearts span:nth-child(10){left:65%; animation-duration:8.5s; animation-delay:3.5s; font-size:24px; }
+ 
+    @keyframes float{
+      0%{   transform:translateY(0)      rotate(0deg);   opacity:0; }
+      10%{  opacity:1; }
+      90%{  opacity:1; }
+      100%{ transform:translateY(-110vh) rotate(360deg); opacity:0; }
+    }
+ 
+    /* ── Moon crescent slow drift ── */
+    .moon{
+      position:fixed;
+      top:5%;
+      right:8%;
+      font-size:60px;
+      animation:moonFloat 8s ease-in-out infinite;
+      z-index:1;
+      filter:drop-shadow(0 0 20px #FFD700);
+    }
+ 
+    @keyframes moonFloat{
+      0%,100%{ transform:translateY(0) rotate(-5deg); }
+      50%{     transform:translateY(-18px) rotate(5deg); }
+    }
+ 
+    /* ── Mosque silhouette ── */
+    .mosque{
+      position:fixed;
+      bottom:3%;
+      left:5%;
+      font-size:50px;
+      animation:mosqueGlow 4s ease-in-out infinite alternate;
+      z-index:1;
+      filter:drop-shadow(0 0 15px rgba(255,215,0,0.5));
+    }
+ 
+    @keyframes mosqueGlow{
+      from{ filter:drop-shadow(0 0 8px rgba(255,215,0,0.3)); }
+      to{   filter:drop-shadow(0 0 25px rgba(255,215,0,0.9)); }
+    }
+ 
+    /* ── Cards ── */
+    .page{
+      width:400px;
+      padding:40px;
+      border-radius:25px;
+      background:rgba(255,255,255,0.08);
+      backdrop-filter:blur(12px);
+      text-align:center;
+      color:white;
+      box-shadow:0 0 30px rgba(255,255,255,0.15);
+      animation:fade 1s ease;
+      position:relative;
+      z-index:2;
+    }
+ 
+    /* shimmer border — first page */
+    .page::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      border-radius:27px;
+      background:linear-gradient(90deg,#FFD700,#ff4d6d,#FFD700,#ff4d6d);
+      background-size:300% 100%;
+      animation:borderShimmer 3s linear infinite;
+      z-index:-1;
+      opacity:0.7;
+    }
+ 
+    @keyframes borderShimmer{
+      0%{   background-position:0%   50%; }
+      100%{ background-position:300% 50%; }
+    }
+ 
+    @keyframes fade{
+      from{ opacity:0; transform:scale(0.8); }
+      to{   opacity:1; transform:scale(1);   }
+    }
+ 
+    h1{
+      color:#FFD700;
+      margin-bottom:20px;
+      font-size:34px;
+      animation:titleBounce 2s ease-in-out infinite;
+    }
+ 
+    @keyframes titleBounce{
+      0%,100%{ transform:translateY(0); }
+      50%{     transform:translateY(-6px); }
+    }
+ 
+    p{
+      margin-bottom:25px;
+      color:#ddd;
+      line-height:1.7;
+    }
+ 
+    input{
+      width:100%;
+      padding:14px;
+      border:none;
+      outline:none;
+      border-radius:12px;
+      margin-bottom:20px;
+      text-align:center;
+      font-size:16px;
+      transition:box-shadow 0.3s;
+    }
+ 
+    input:focus{
+      box-shadow:0 0 0 3px rgba(255,215,0,0.5);
+    }
+ 
+    button{
+      padding:14px 30px;
+      border:none;
+      border-radius:12px;
+      background:#FFD700;
+      color:black;
+      font-size:17px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+      position:relative;
+    }
+ 
+    button::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      border-radius:12px;
+      animation:btnPulse 2s ease-out infinite;
+    }
+ 
+    @keyframes btnPulse{
+      0%{   box-shadow:0 0 0 0  rgba(255,215,0,0.6); }
+      70%{  box-shadow:0 0 0 12px rgba(255,215,0,0); }
+      100%{ box-shadow:0 0 0 0  rgba(255,215,0,0); }
+    }
+ 
+    button:hover{
+      transform:scale(1.05);
+      background:white;
+    }
+ 
+    /* ── Second page ── */
+    #secondPage{
+      display:none;
+      max-width:700px;
+      padding:40px;
+      border-radius:25px;
+      background:rgba(255,255,255,0.08);
+      backdrop-filter:blur(12px);
+      color:white;
+      text-align:center;
+      line-height:2;
+      animation:fade 1s ease;
+      overflow-y:auto;
+      max-height:90vh;
+      position:relative;
+      z-index:2;
+    }
+ 
+    /* shimmer border — second page */
+    #secondPage::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      border-radius:27px;
+      background:linear-gradient(90deg,#FFD700,#ff4d6d,#FFD700,#ff4d6d);
+      background-size:300% 100%;
+      animation:borderShimmer 3s linear infinite;
+      z-index:-1;
+      opacity:0.7;
+    }
+ 
+    #wishText{
+      margin-top:20px;
+      font-size:20px;
+      animation:glow 2s infinite alternate;
+    }
+ 
+    @keyframes glow{
+      from{ text-shadow:0 0 5px white; }
+      to{   text-shadow:0 0 20px #FFD700; }
+    }
+ 
+    #wishText .line{
+      display:block;
+      opacity:0;
+      transform:translateY(20px);
+      animation:lineIn 0.6s ease forwards;
+    }
+ 
+    @keyframes lineIn{
+      to{ opacity:1; transform:translateY(0); }
+    }
+ 
+    /* ── Fireworks ── */
+    .firework{
+      position:fixed;
+      width:6px;
+      height:6px;
+      border-radius:50%;
+      pointer-events:none;
+      z-index:99;
+    }
+ 
+    @keyframes burst{
+      0%{   transform:translate(0,0) scale(1); opacity:1; }
+      100%{ transform:translate(var(--tx),var(--ty)) scale(0); opacity:0; }
+    }
+ 
+    /* ── Sparkle cursor trail ── */
+    .sparkle{
+      position:fixed;
+      pointer-events:none;
+      font-size:18px;
+      z-index:999;
+      animation:sparkFade 0.8s ease forwards;
+    }
+ 
+    @keyframes sparkFade{
+      0%{   opacity:1; transform:scale(1)   translateY(0); }
+      100%{ opacity:0; transform:scale(0.3) translateY(-30px); }
+    }
+ 
+  </style>
+</head>
+<body>
+ 
+  <!-- Always-on background layers -->
+  <div class="stars" id="stars"></div>
+ 
+  <div class="hearts">
+    <span>💖</span>
+    <span>✨</span>
+    <span>💞</span>
+    <span>🌙</span>
+    <span>💖</span>
+    <span>⭐</span>
+    <span>🕌</span>
+    <span>🌸</span>
+    <span>🌟</span>
+    <span>💛</span>
+  </div>
+ 
+  <div class="moon">🌙</div>
+  <div class="mosque">🕌</div>
+ 
+  <!-- First Page -->
+  <div class="page" id="firstPage">
+ 
+    <h1>✨ Special Message ✨</h1>
+ 
+    <p>apna naam likhein 💖</p>
+ 
+    <input type="text" id="name" placeholder="Enter Your Name">
+ 
+    <button onclick="checkName()">Continue ✨</button>
+ 
+  </div>
+ 
+  <!-- Second Page -->
+  <div id="secondPage">
+ 
+    <h1>🕋 Eid ul Adha Mubarak 🌙</h1>
+ 
+    <div id="wishText"></div>
+ 
+  </div>
+ 
+  <script>
+ 
+    /* ── Twinkling stars ── */
+    const starsContainer = document.getElementById("stars");
+    for(let i = 0; i < 100; i++){
+      const s = document.createElement("span");
+      s.style.left   = Math.random()*100 + "%";
+      s.style.top    = Math.random()*100 + "%";
+      s.style.setProperty("--d", (2 + Math.random()*5) + "s");
+      s.style.animationDelay = (Math.random()*6) + "s";
+      const size = (1 + Math.random()*3) + "px";
+      s.style.width  = size;
+      s.style.height = size;
+      starsContainer.appendChild(s);
+    }
+ 
+    /* ── Cursor sparkle trail ── */
+    const sparkEmojis = ["✨","💛","⭐","🌟","💫"];
+    document.addEventListener("mousemove", e => {
+      if(Math.random() > 0.7){
+        const sp = document.createElement("div");
+        sp.className = "sparkle";
+        sp.textContent = sparkEmojis[Math.floor(Math.random()*sparkEmojis.length)];
+        sp.style.left = e.clientX + "px";
+        sp.style.top  = e.clientY + "px";
+        document.body.appendChild(sp);
+        setTimeout(()=> sp.remove(), 800);
+      }
+    });
+ 
+    /* ── Fireworks ── */
+    function launchFireworks(){
+      const colors = ["#FFD700","#ff4d6d","#ffffff","#a78bfa","#34d399","#fbbf24"];
+      for(let b = 0; b < 8; b++){
+        setTimeout(()=>{
+          const cx = Math.random()*80 + 10;
+          const cy = Math.random()*50 + 10;
+          for(let p = 0; p < 24; p++){
+            const dot = document.createElement("div");
+            dot.className = "firework";
+            dot.style.background = colors[Math.floor(Math.random()*colors.length)];
+            dot.style.left = cx + "vw";
+            dot.style.top  = cy + "vh";
+            const angle = (p/24)*360;
+            const dist  = 60 + Math.random()*100;
+            dot.style.setProperty("--tx", Math.cos(angle*Math.PI/180)*dist + "px");
+            dot.style.setProperty("--ty", Math.sin(angle*Math.PI/180)*dist + "px");
+            dot.style.animation = `burst ${0.8+Math.random()*0.7}s ease-out forwards`;
+            document.body.appendChild(dot);
+            setTimeout(()=> dot.remove(), 1600);
+          }
+        }, b * 250);
+      }
+    }
+ 
+    /* ── Animated wish lines ── */
+    function animateLines(html){
+      const parts   = html.split("<br><br>");
+      const wishDiv = document.getElementById("wishText");
+      wishDiv.innerHTML = "";
+      parts.forEach((part, i)=>{
+        const span = document.createElement("span");
+        span.className = "line";
+        span.innerHTML = part + (i < parts.length-1 ? "<br><br>" : "");
+        span.style.animationDelay = (0.3 + i*0.25) + "s";
+        wishDiv.appendChild(span);
+      });
+    }
+ 
+    function checkName(){
+ 
+      let originalName = document.getElementById("name").value;
+ 
+      let name = originalName.toLowerCase();
+ 
+      let displayName = "";
+ 
+      if(name == "midra"){
+ 
+        displayName = "DearMa'am Ma'am MidraTahir 💖";
+ 
+      }
+ 
+      else if(name == "maria"){
+ 
+        displayName = "Dear Ma'am Maria ch💖";
+ 
+      }
+ 
+ 
+      if(name == "midra" || name == "maria"){
+ 
+        document.getElementById("firstPage").style.display = "none";
+ 
+        document.getElementById("secondPage").style.display = "block";
+ 
+        launchFireworks();
+ 
+        animateLines(
+          "💖 Eid ul Adha Mubarak <b>" + displayName + "</b> 🌙✨ <br><br>" +
+ 
+          "Aaj ka din sirf Eid ka nahi, balkay un khoobsurat logon ko appreciate karne ka bhi hai jo dusron ki zindagi mai roshni laate hain 🌸<br><br>" +
+ 
+          "Aap unhi special logon mai se ek hain ✨<br><br>" +
+ 
+          "Allah aapki zindagi ko hamesha khushiyon, sukoon, mohabbat aur kamyabi se bhar de 💖<br><br>" +
+ 
+          "Har dua jo aap dil se maange wo qabool ho 🕋<br><br>" +
+ 
+          "Har muskurahat aapke chehre par hamesha rahe 😊<br><br>" +
+ 
+          "Aur aapki zindagi ka har din Eid ki tarah khoobsurat ho 🌙✨<br><br>" +
+ 
+          "May this Eid bring endless happiness, peace, success and beautiful moments in your life 💞<br><br>" +
+ 
+          "Stay blessed, stay happy and keep shining like the moon of Eid 🌙💖"
+        );
+ 
+      }
+ 
+      else{
+ 
+        alert("❌ Access Denied");
+ 
+      }
+ 
+    }
+ 
+  </script>
+ 
+</body>
+</html>
